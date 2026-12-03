@@ -53,7 +53,7 @@ end
 
 return {
     cmd = { 'rust-analyzer' },
-    filetypes = { 'rust' },
+    filetypes = { 'rust', 'rs' },
     ["rust-analyzer"] = {
         checkOnSave = {
             command = "clippy",

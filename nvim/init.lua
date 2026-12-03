@@ -48,6 +48,7 @@ vim.api.nvim_create_autocmd("FileType", {
 })
 
 vim.lsp.enable({
+    "rust_analyzer",
     "basedpyright",
     "tinymist",
     "lemminx",
@@ -63,6 +64,7 @@ vim.lsp.enable({
 })
 
 setKey("n", "F", vim.lsp.buf.format)
+setKey("n", "<leader>cv", ":CsvViewToggle delimiter=, display_mode=border header_lnum=1<CR>")
 
 setKey("n", "[e", function()
     vim.diagnostic.jump({ count = -1, float = true, wrap = true, severity = vim.diagnostic.severity.ERROR })
@@ -74,13 +76,13 @@ end)
 -- packages
 vim.pack.add({
     { src = "https://github.com/nvim-mini/mini.icons",           name = "mini-icons" },
+    { src = "https://github.com/hat0uma/csvview.nvim",           name = "csv" },
     { src = "https://github.com/nvim-mini/mini.completion",      name = "mini-cmp" },
     { src = "https://github.com/OXY2DEV/markview.nvim",          name = "markview" },
     { src = "https://github.com/lewis6991/gitsigns.nvim",        name = "gitsigns" },
     { src = "https://github.com/nvim-lualine/lualine.nvim",      name = "lualine" },
     { src = "https://github.com/navarasu/onedark.nvim",          name = "onedark" },
     { src = 'https://github.com/MagicDuck/grug-far.nvim',        name = "grug-far" },
-    --    { src = "https://github.com/github/copilot.vim",             name = "copilot" },
     { src = "https://github.com/ibhagwan/fzf-lua",               name = "fzf-lua" },
     { src = "https://github.com/mason-org/mason.nvim",           name = "mason" },
     { src = "https://github.com/stevearc/oil.nvim",              name = "oil" },
@@ -93,6 +95,8 @@ require('grug-far').setup({
 })
 
 vim.keymap.set('n', '<leader>gf', '<cmd>GrugFar<CR>', { desc = 'Search and Replace' })
+
+require('csvview').setup({})
 
 --
 -- :MasonInstall clangd basedpyright css-lsp html-lsp lemminx lua-language-server roslyn typescript-language-server zls
@@ -115,12 +119,14 @@ require('mini.completion').setup({
     },
 })
 
-require("mini.icons").setup({
+local MiniIcons = require("mini.icons")
+MiniIcons.setup({
     extension = {
         hpp = { glyph = '𝗛', hl = 'MiniIconsPurple' },
         h = { glyph = '𝗛', hl = 'MiniIconsPurple' },
     },
 })
+MiniIcons.tweak_lsp_kind()
 
 local ts = require("nvim-treesitter")
 ts.install({
@@ -133,6 +139,7 @@ ts.install({
     'razor',
     'java',
     'dart',
+    'rust',
     'html',
     'yaml',
     'json',
@@ -169,3 +176,38 @@ onedark.load()
 require("lualine").setup({})
 
 -- vim.g.copilot_enabled = false
+
+-- Helpers made by: Claude
+local orig_request_all = vim.lsp.buf_request_all
+local cache = {}
+
+vim.api.nvim_create_autocmd({ 'InsertLeave', 'BufLeave' }, {
+    callback = function() cache = {} end,
+})
+
+vim.lsp.buf_request_all = function(bufnr, method, params, handler)
+    if method ~= 'textDocument/completion' then
+        return orig_request_all(bufnr, method, params, handler)
+    end
+
+    local buf = (bufnr == nil or bufnr == 0) and vim.api.nvim_get_current_buf() or bufnr
+    local line = vim.api.nvim_get_current_line()
+    local col = vim.fn.col('.') - 1
+    local word = line:sub(1, col):match('[%w_]*$')
+    local key = buf .. ':' .. vim.fn.line('.') .. ':' .. line:sub(1, col - #word)
+
+    local hit = cache[buf]
+    if hit and hit.key == key and #word >= hit.wordlen then
+        vim.schedule(function() handler(hit.result) end)
+        return function() end
+    end
+
+    return orig_request_all(bufnr, method, params, function(result, ...)
+        local complete = true
+        for _, r in pairs(result) do
+            if type(r.result) == 'table' and r.result.isIncomplete then complete = false end
+        end
+        cache[buf] = complete and { key = key, wordlen = #word, result = result } or nil
+        return handler(result, ...)
+    end)
+end
