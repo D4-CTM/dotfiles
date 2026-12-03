@@ -5,6 +5,13 @@ bar:
   font: "JetBrainsMono Nerd Font:size=18"
 
   right:
+    - backlight:
+        name: intel_backlight
+        content:
+          string:
+            text: "󰃟 {percent}%"
+            right-margin: 14
+
     - pipewire:
         content:
           list:
