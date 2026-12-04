@@ -53,6 +53,7 @@ createSymLink /home/joush/dotfiles/themes/font/ ~/.local/share/fonts
 createSymLink /home/joush/dotfiles/themes/cursor/ ~/.local/share/icons
 createSymLink $HOME/dotfiles/nvim/ ~/.config/nvim
 createSymLink $HOME/dotfiles/kitty/ ~/.config/kitty
+createSymLink $HOME/dotfiles/ghostty/ ~/.config/ghostty
 createSymLink $HOME/dotfiles/tmux.conf ~/.tmux.conf
 
 createSymLink $HOME/dotfiles/starship.toml ~/.config/starship.toml

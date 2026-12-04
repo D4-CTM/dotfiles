@@ -1,0 +1,15 @@
+/* Mimic kitty's purple tab bar (active: white bold-italic, inactive: grey) */
+tabbar, tabbar > revealer > box {
+  background: transparent;
+  box-shadow: none;
+}
+tabbar tab {
+  background-color: #8631B4;
+  color: #c2c2c2;
+  margin: 0 2px;
+}
+tabbar tab:selected {
+  color: #ffffff;
+  font-weight: bold;
+  font-style: italic;
+}

@@ -1,0 +1,125 @@
+# Ghostty port of ../kitty/kitty.conf
+config-file = theme
+
+# --- Font ---------------------------------------------------------------
+# kitty asks for "JetBrains Mono", which isn't installed, so it falls back
+# to DejaVu Sans Mono. Use the same font so both terminals look identical.
+font-family = DejaVu Sans Mono
+font-size = 14
+
+# --- Window -------------------------------------------------------------
+background-opacity = 0.9
+window-padding-x = 2
+window-padding-y = 2
+window-decoration = false
+gtk-titlebar = false
+window-theme = ghostty
+
+# --- Tabs (kitty: tab_bar_edge top + purple powerline tabs) -------------
+gtk-tabs-location = top
+gtk-wide-tabs = false
+adw-toolbar-style = flat
+gtk-custom-css = tabs.css
+
+# --- Splits (kitty: minimal borders, no border color) -------------------
+split-divider-color = #8631B4
+unfocused-split-opacity = 0.85
+
+# --- Misc ---------------------------------------------------------------
+mouse-hide-while-typing = true
+cursor-style = block
+confirm-close-surface = false
+window-padding-balance = true
+
+# kitty: cursor_trail 5 / cursor_trail_decay 0.1 0.4
+custom-shader = shaders/cursor_trail.glsl
+custom-shader-animation = true
+
+# kitty: linux_bell_theme (Ocean sound theme from ../sound-theme)
+bell-features = audio,attention,no-title
+bell-audio-path = ~/dotfiles/sound-theme/minimal-ui/stereo/bell.oga
+bell-audio-volume = 0.5
+
+# --- tmux-style keybinds (prefix: ctrl+b) -------------------------------
+# Tabs  (tmux "windows")
+keybind = ctrl+b>c=new_tab
+keybind = ctrl+b>n=next_tab
+keybind = ctrl+b>p=previous_tab
+keybind = ctrl+b>shift+l=last_tab
+keybind = ctrl+b>1=goto_tab:1
+keybind = ctrl+b>2=goto_tab:2
+keybind = ctrl+b>3=goto_tab:3
+keybind = ctrl+b>4=goto_tab:4
+keybind = ctrl+b>5=goto_tab:5
+keybind = ctrl+b>6=goto_tab:6
+keybind = ctrl+b>7=goto_tab:7
+keybind = ctrl+b>8=goto_tab:8
+keybind = ctrl+b>9=goto_tab:9
+keybind = ctrl+b>,=prompt_tab_title
+keybind = ctrl+b>w=toggle_tab_overview
+keybind = ctrl+b>shift+digit_7=close_tab
+
+# Splits (tmux "panes"):  %  = side by side,  "  = stacked
+keybind = ctrl+b>shift+digit_5=new_split:right
+keybind = ctrl+b>shift+quote=new_split:down
+keybind = ctrl+b>x=close_surface
+keybind = ctrl+b>z=toggle_split_zoom
+keybind = ctrl+b>equal=equalize_splits
+
+# Move between panes (arrows like tmux, plus vim keys)
+keybind = ctrl+b>arrow_left=goto_split:left
+keybind = ctrl+b>arrow_right=goto_split:right
+keybind = ctrl+b>arrow_up=goto_split:up
+keybind = ctrl+b>arrow_down=goto_split:down
+keybind = ctrl+b>h=goto_split:left
+keybind = ctrl+b>l=goto_split:right
+keybind = ctrl+b>k=goto_split:up
+keybind = ctrl+b>j=goto_split:down
+keybind = ctrl+b>o=goto_split:next
+
+# Resize panes: prefix + ctrl+arrow (one step, like tmux), or prefix + R
+# to enter resize mode where plain arrows keep resizing. Any other key exits.
+keybind = ctrl+b>ctrl+arrow_left=resize_split:left,20
+keybind = ctrl+b>ctrl+arrow_right=resize_split:right,20
+keybind = ctrl+b>ctrl+arrow_up=resize_split:up,20
+keybind = ctrl+b>ctrl+arrow_down=resize_split:down,20
+keybind = ctrl+b>shift+r=activate_key_table:resize
+
+keybind = resize/arrow_left=resize_split:left,20
+keybind = resize/arrow_right=resize_split:right,20
+keybind = resize/arrow_up=resize_split:up,20
+keybind = resize/arrow_down=resize_split:down,20
+keybind = resize/ctrl+arrow_left=resize_split:left,20
+keybind = resize/ctrl+arrow_right=resize_split:right,20
+keybind = resize/ctrl+arrow_up=resize_split:up,20
+keybind = resize/ctrl+arrow_down=resize_split:down,20
+keybind = resize/catch_all=deactivate_key_table
+
+# Copy mode (tmux: prefix + [): scroll the scrollback with vim keys,
+# select with the mouse, q / escape to leave.
+keybind = ctrl+b>bracket_left=activate_key_table:copy
+keybind = copy/k=scroll_page_lines:-1
+keybind = copy/j=scroll_page_lines:1
+keybind = copy/arrow_up=scroll_page_lines:-1
+keybind = copy/arrow_down=scroll_page_lines:1
+keybind = copy/ctrl+u=scroll_page_fractional:-0.5
+keybind = copy/ctrl+d=scroll_page_fractional:0.5
+keybind = copy/page_up=scroll_page_up
+keybind = copy/page_down=scroll_page_down
+keybind = copy/g=scroll_to_top
+keybind = copy/shift+g=scroll_to_bottom
+keybind = copy/slash=start_search
+keybind = copy/n=navigate_search:next
+keybind = copy/shift+n=navigate_search:previous
+keybind = copy/y=copy_to_clipboard
+keybind = copy/q=deactivate_key_table
+keybind = chain=scroll_to_bottom
+keybind = copy/escape=deactivate_key_table
+keybind = chain=scroll_to_bottom
+keybind = copy/catch_all=ignore
+
+# Misc
+keybind = ctrl+b>r=reload_config
+keybind = ctrl+b>shift+semicolon=toggle_command_palette
+# Press the prefix twice to send a literal ctrl+b (e.g. to a real tmux inside)
+keybind = ctrl+b>ctrl+b=text:\x02

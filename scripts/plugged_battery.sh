@@ -7,10 +7,10 @@ while true; do
 	if [[ $old_state != $state ]]; then
 		case "$state" in
 			discharging)
-				paplay ~/dotfiles/sound-theme/stereo/power-unplug.oga
+				paplay ~/dotfiles/sound-theme/ocean/stereo/power-unplug.oga
 			;;
 			charging)
-                paplay ~/dotfiles/sound-theme/stereo/power-plug.oga
+                paplay ~/dotfiles/sound-theme/ocean/stereo/power-plug.oga
 			;;
 		esac
 		old_state="$state"

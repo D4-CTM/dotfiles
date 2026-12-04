@@ -53,7 +53,7 @@ riverctl xcursor-theme "Wii Pointer" 24
 #
 # -- Application commands --
 #
-riverctl map normal $mod Return spawn kitty
+riverctl map normal $mod Return spawn $HOME/.local/bin/ghostty
 riverctl map normal $mod B spawn firefox
 riverctl map normal $mod E spawn Thunar
 riverctl map normal $mod R spawn fuzzel

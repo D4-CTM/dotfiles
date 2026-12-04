@@ -36,7 +36,7 @@ setKey('n', '<leader>mf', ':make<CR>')
 setKey('v', 'J', ':m \'>+1<CR>gv=gv')
 setKey('v', 'K', ':m \'<-2<CR>gv=gv')
 setKey('n', 'r', ':redo<CR>')
-setKey({ 'n', 'v' }, 'Y', [['+y]])
+setKey({ 'n', 'v' }, 'Y', [["+y]])
 
 vim.api.nvim_create_autocmd('FileType', {
     callback = function()
