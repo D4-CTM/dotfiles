@@ -1,15 +1,115 @@
-/* Mimic kitty's purple tab bar (active: white bold-italic, inactive: grey) */
-tabbar, tabbar > revealer > box {
+/* kitty's tab bar layout (../kitty/kitty.conf: powerline, slanted) in the
+ * tmux onedark colors (../tmux.conf): one thin strip, tabs split by
+ * slanted "/" dividers.
+ * inactive: bg #3e4452 / fg #abb2bf, active: bg #98c379 / fg #282c34.
+ * Selectors mirror libadwaita's own (tabbox, tabboxchild, separator) so
+ * these rules override its rounded, padded defaults. */
+tabbar, tabbar > revealer > box,
+tabbar .box {
   background: transparent;
   box-shadow: none;
+  border: none;
+  min-height: 0;
+  padding: 0;
 }
-tabbar tab {
-  background-color: #8631B4;
-  color: #c2c2c2;
-  margin: 0 2px;
+
+tabbar tabbox {
+  min-height: 0;
+  padding: 0;
 }
-tabbar tab:selected {
-  color: #ffffff;
+
+/* Don't dim the tabs when the window loses focus. */
+tabbar .box:backdrop > scrolledwindow,
+tabbar .box:backdrop > .start-action,
+tabbar .box:backdrop > .end-action {
+  filter: none;
+}
+
+tabbar tabbox > tabboxchild {
+  border-radius: 0;
+  margin: 0;
+  padding: 0;
+}
+
+/* The gap between tabs becomes kitty's slanted "/" divider. */
+tabbar tabbox > separator,
+tabbar tabbox > separator.hidden {
+  min-width: 12px;
+  margin: 0 -4px;
+  padding: 0;
+  opacity: 1;
+  background-color: #3e4452;
+  background-image: linear-gradient(
+    to bottom right,
+    transparent calc(50% - 1px),
+    #abb2bf calc(50% - 1px),
+    #abb2bf calc(50% + 1px),
+    transparent calc(50% + 1px)
+  );
+}
+
+/* libadwaita hides the separator at the edges and next to the selected
+ * tab: keep the strip continuous there, just without the "/". */
+tabbar tabbox > separator.hidden {
+  background-image: none;
+}
+
+tabbar tabbox > revealer > indicator,
+tabbar tab indicator {
+  min-height: 0;
+  min-width: 0;
+  margin: 0;
+  background: none;
+}
+
+tabbar tab,
+tabbar tabbox.single-tab tab {
+  background-color: #3e4452;
+  color: #abb2bf;
+  min-height: 22px;
+  padding: 0;
+  margin: 0;
+  border-radius: 0;
+  border: none;
+  box-shadow: none;
+  outline: none;
+  font-family: "DejaVu Sans Mono";
+  font-size: 14px;
+}
+
+tabbar tab:hover,
+tabbar tabbox.single-tab tab:hover {
+  background-color: #4b5263;
+}
+
+tabbar tab:selected,
+tabbar tab:selected:hover,
+tabbar tabbox.single-tab tab:selected {
+  background-color: #98c379;
+  color: #282c34;
   font-weight: bold;
   font-style: italic;
+}
+
+/* kitty pads titles with a space on each side of the "/". */
+tabbar tab label {
+  min-height: 0;
+  padding: 0;
+  margin: 0 6px;
+}
+
+/* Close / icon buttons: libadwaita forces 24x24, which pads the tab. */
+tabbar tab button.image-button {
+  min-height: 0;
+  min-width: 0;
+  padding: 0;
+  margin: 0;
+  border-radius: 0;
+  background: none;
+  color: inherit;
+  opacity: 0;
+}
+
+tabbar tab:hover button.image-button {
+  opacity: 1;
 }

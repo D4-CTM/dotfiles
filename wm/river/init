@@ -53,7 +53,9 @@ riverctl xcursor-theme "Wii Pointer" 24
 #
 # -- Application commands --
 #
-riverctl map normal $mod Return spawn $HOME/.local/bin/ghostty
+# TEMP: one Ghostty process per window, each logging to its own file, to
+# catch the crash on tab switch. Revert to plain `ghostty` once fixed.
+riverctl map normal $mod Return spawn 'mkdir -p ~/.cache/ghostty-logs && $HOME/.local/bin/ghostty --gtk-single-instance=false > ~/.cache/ghostty-logs/$(date +%Y%m%d-%H%M%S).log 2>&1'
 riverctl map normal $mod B spawn firefox
 riverctl map normal $mod E spawn Thunar
 riverctl map normal $mod R spawn fuzzel
